@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Prediction</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+<div class="logo">
+⚡ Energy Dashboard
+</div>
+
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/predict">Prediction</a></li>
+</ul>
+</nav>
+
+<div class="container">
+<div class="card form-card">
+<h1 style="text-align:center;color:#0f766e;">🤖 Energy Consumption Prediction</h1>
+<p style="text-align:center;color:#666;margin-bottom:30px;">
+Enter operating conditions to estimate steel industry energy consumption.
+</p>
+
+<form action="/predict" method="post">
+<h3 class="section-title">⚡ Electrical Parameters</h3>
+<br>
+<div class="form-grid">
+<div class="form-group">
+<label>Lagging Reactive Power</label>
+<input type="number"
+step="any"
+name="lagging_reactive"
+required>
+</div>
+
+<div class="form-group">
+<label>Leading Reactive Power</label>
+<input type="number"
+step="any"
+name="leading_reactive"
+required>
+</div>
+
+<div class="form-group">
+<label>CO₂ (tCO₂)</label>
+<input type="number"
+step="any"
+name="co2"
+required>
+</div>
+
+<div class="form-group">
+<label>Lagging Power Factor</label>
+<input type="number"
+step="any"
+name="lagging_pf"
+required>
+</div>
+
+<div class="form-group">
+<label>Leading Power Factor</label>
+<input type="number"
+step="any"
+name="leading_pf"
+required>
+</div>
+
+</div>
+
+<br>
+<h3 class="section-title">🕒 Time Information</h3>
+<br>
+<div class="form-grid">
+<div class="form-group">
+<label>NSM</label>
+<input type="number"
+name="nsm"
+min="0"
+max="86340"
+step="900"
+required>
+</div>
+
+<div class="form-group">
+<label>Hour of Day</label>
+<input type="number"
+name="hour"
+min="0"
+max="23"
+placeholder="0 - 23"
+required>
+</div>
+
+<div class="form-group">
+<label>Month</label>
+<input type="number"
+name="month"
+min="1"
+max="12"
+placeholder="1 - 12"
+required>
+</div>
+</div>
+
+<br>
+<h3 class="section-title">🏭 Operating Conditions</h3>
+<br>
+<div class="form-grid">
+<div class="form-group">
+<label>Week Status</label>
+<select name="week_status">
+<option value="Weekday">
+Weekday
+</option>
+<option value="Weekend">
+Weekend
+</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Day</label>
+<select name="day">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Load Type</label>
+<select name="load_type">
+<option>Light Load</option>
+<option>Medium Load</option>
+<option>Maximum Load</option>
+</select>
+</div>
+</div>
+
+<button class="predict-btn">⚡ Predict Energy Usage</button>
+</form>
+
+{% if prediction %}
+
+<div class="result">
+<h2>Prediction Completed Successfully</h2>
+<h1>⚡ {{ prediction }} kWh</h1>
+<p>Estimated electrical energy consumption</p>
+</div>
+
+{% endif %}
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav>
+<div class="logo">⚡ Energy Dashboard</div>
+
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/predict">Prediction</a></li>
+</ul>
+
+</nav>
+<div class="container">
+<div class="card" style="margin-bottom:30px;">
+<h1 style="color:#0f766e;">📊 Steel Industry Dashboard</h1>
+
+<br>
+
+<p style="font-size:18px;color:#555;line-height:1.7;">
+This dashboard presents the visual analysis of the Steel Industry
+Energy Consumption dataset used to train the Random Forest
+Regression model with Principal Component Analysis (PCA).
+</p>
+</div>
+
+<div class="grid" style="margin-bottom:30px;">
+<div class="graph-card">
+<h2>⚡ Model</h2>
+<br>
+<h3>{{ model }}</h3>
+<p>Regression Model</p>
+</div>
+
+<div class="graph-card">
+<h2>🎯 Accuracy</h2>
+<br>
+<h3>R² = {{ r2 }}</h3>
+<p>High Prediction Accuracy</p>
+</div>
+
+<div class="graph-card">
+<h2>📁 Dataset</h2>
+<br>
+<h3>{{ records }}</h3>
+<p>Dataset Records</p>
+</div>
+
+</div>
+
+<!-- Graphs -->
+
+<div class="grid">
+<div class="graph-card">
+<h2>📈 Average Energy by Hour</h2>
+<br>
+<img src="/static/energy_by_hour.png" onclick="openImage(this.src)">
+</div>
+
+<div class="graph-card">
+<h2>📊 Energy by Load Type</h2>
+<br>
+<img src="/static/energy_by_load_type.png" onclick="openImage(this.src)">
+</div>
+
+<div class="graph-card">
+<h2>🔥 Correlation Heatmap</h2>
+<br>
+<img src="/static/correlation_heatmap.png" onclick="openImage(this.src)">
+</div>
+
+</div>
+</div>
+
+<!-- Image Popup -->
+
+<div class="image-popup" id="imagePopup">
+<span onclick="closeImage()">×</span>
+<img id="popupImg">
+</div>
+
+<script>
+
+function openImage(src){
+document.getElementById("imagePopup").style.display="flex";
+document.getElementById("popupImg").src=src;
+}
+function closeImage(){
+document.getElementById("imagePopup").style.display="none";
+}
+</script>
+
+</body>
+</html>
