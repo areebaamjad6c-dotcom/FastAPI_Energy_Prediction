@@ -10,7 +10,6 @@ background:linear-gradient(135deg,#a7f3d0,#c4b5fd,#f9a8d4);
 min-height:100vh;
 }
 
-
 /* Navigation */
 
 nav{
@@ -45,7 +44,6 @@ nav a:hover{
 color:#7c3aed;
 }
 
-
 /* Container */
 
 .container{
@@ -53,7 +51,6 @@ width:90%;
 max-width:1200px;
 margin:40px auto;
 }
-
 
 /* Cards */
 
@@ -63,7 +60,6 @@ border-radius:22px;
 padding:40px;
 box-shadow:0 15px 40px rgba(0,0,0,.18);
 }
-
 
 /* Home */
 
@@ -108,7 +104,6 @@ border-radius:25px;
 box-shadow:0 20px 40px rgba(124,58,237,.3);
 }
 
-
 .buttons{
 margin-top:35px;
 }
@@ -128,8 +123,6 @@ transition:.3s;
 transform:translateY(-4px);
 box-shadow:0 10px 20px rgba(124,58,237,.35);
 }
-
-
 
 /* Dashboard */
 
@@ -161,8 +154,6 @@ border-radius:12px;
 cursor:pointer;
 }
 
-
-
 /* Image Popup */
 
 .image-popup{
@@ -192,8 +183,6 @@ font-size:40px;
 color:white;
 cursor:pointer;
 }
-
-
 
 /* Prediction */
 
@@ -243,7 +232,6 @@ background:white;
 box-shadow:0 0 10px rgba(16,185,129,.25);
 }
 
-
 /* Time Parameters spacing */
 
 .time-space{
@@ -253,8 +241,6 @@ grid-template-columns:1fr 1fr;
 gap:20px;
 margin-bottom:25px;
 }
-
-
 
 /* Button */
 
@@ -276,8 +262,6 @@ transition:.3s;
 transform:translateY(-3px);
 }
 
-
-
 /* Result */
 
 .result{
@@ -288,10 +272,6 @@ background:linear-gradient(135deg,#ecfdf5,white);
 border-left:8px solid #10b981;
 text-align:center;
 }
-
-
-
-/* Responsive */
 
 @media(max-width:900px){
 
@@ -325,5 +305,4 @@ nav ul{
 flex-wrap:wrap;
 justify-content:center;
 }
-
 }
