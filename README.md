@@ -99,33 +99,38 @@ http://127.0.0.1:8000
 ```
 ## Project Structure
 ```text
-Steel-Industry-Energy-Prediction/
+FastAPI_Energy_Prediction/
 │
-├── main.py
-├── model.joblib
-├── requirements.txt
-├── README.md
+├── images/
+│   ├── comparisons.png
+│   ├── cumulative_explained_variance.png
+│   ├── dashboard.png
+│   ├── heatmap.png
+│   ├── homepage.png
+│   ├── prediction_page.png
+│   └── scree_plot.png
 │
 ├── notebooks/
-│   └── week3_pca.ipynb
+│   └── week3 pca.ipynb
+│
+├── static/
+│   ├── style.css
+│   ├── energy.png
+│   ├── correlation_heatmap.png
+│   ├── energy_by_hour.png
+│   └── energy_by_load_type.png
 │
 ├── templates/
 │   ├── index.html
 │   ├── dashboard.html
 │   └── predict.html
 │
-├── static/
-│   ├── style.css
-│   ├── energy.png
-│   ├── energy_by_hour.png
-│   ├── energy_by_load_type.png
-│   └── correlation_heatmap.png
-│
-└── images/
-    ├── comparison.png
-    ├── scree_plot.png
-    ├── cumulative_explained_variance.png
-    └── heatmap.png
+├── main.py
+├── model.joblib
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── .gitattributes
 ```
 
 ## Model
